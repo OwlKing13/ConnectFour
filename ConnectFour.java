@@ -23,7 +23,8 @@ public class ConnectFour {
         IO.println("Welcome to Connect Four!");
         do {
             boardS = "";
-            for (int i = 0; i < 7; i += 1) {
+            for (int i = 0; i < 7; i += 1) {  // Looping through the "items" in the arraylist
+					      // to make the board as a string, then display it.
                 for (int j = 0; j < 7; j += 1) {
                     if (i != 6 && j != 6) {
                         boardS += board[i][j] + " ";
@@ -38,11 +39,13 @@ public class ConnectFour {
             }
             IO.println(boardS);
             sum = 0;
-            for (int i = 0; i < 7; i += 1) {
+            for (int i = 0; i < 7; i += 1) { 
                 if (!board[1][i].equals(".")) {
                     sum += 1;
                 }
-                if (sum == 7) {
+                if (sum == 7) {  // If the sum is 7, it means all columns are completely full,
+				 // and no one has won (because it didn't finish the program), 
+				 // so it is a draw.
                     IO.println("Game Ends in a Draw!");
                     return;
                 }
@@ -52,6 +55,7 @@ public class ConnectFour {
                 if (ans != null && !ans.isEmpty() && !ans.equals("")
                         && (ans.equals("1") || ans.equals("2") || ans.equals("3")
                         || ans.equals("4") || ans.equals("5") || ans.equals("6") || ans.equals("7"))) {
+			// Checking that the answer is parseable, and that there is room in the column.
                     ansN = Integer.parseInt(ans) - 1;
                     room = (board[1][ansN]).equals(".");
                 }
@@ -67,13 +71,16 @@ public class ConnectFour {
                 }
             }
             for (int i = 0; i < 7; i += 1) {
-                if (notFound && (board[6 - i][ansN]).equals(".")) {
+                if (notFound && (board[6 - i][ansN]).equals(".")) { // 6 - i because it must
+								    // be checked bottom-up
                     board[6 - i][ansN] = sign;
                     notFound = false;
                 }
             }
             boardS = "";
-            for (int i = 0; i < 7; i += 1) {
+            for (int i = 0; i < 7; i += 1) { // Remaking the board for display after input
+					     // (most important for when the game ends,
+					     // since there would be no next round)
                 for (int j = 0; j < 7; j += 1) {
                     if (i != 6 && j != 6) {
                         boardS += board[i][j] + " ";
@@ -86,7 +93,7 @@ public class ConnectFour {
                     }
                 }
 	    }
-	    for (int i = 1; i < 4; i += 1) {
+	    for (int i = 1; i < 4; i += 1) { // All of the win checks (horizontal, vertical, diagonal both ways)
                 for (int j = 0; j < 7; j += 1) {
                     if ((board[i][j]).equals(board[i + 1][j])
                             && (board[i + 1][j]).equals(board[i + 2][j])
@@ -133,7 +140,8 @@ public class ConnectFour {
                     }
                 }
             }	
-	    if (player.equals("1 ")) {
+	    if (player.equals("1 ")) { // Resetting for next round, swapping players
+				       // and changing variables back to their default.
                 player = "2 ";
                 sign = "O";
             } else if (player.equals("2 ")) {
